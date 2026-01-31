@@ -1,0 +1,1526 @@
+<!doctype html>
+<html lang="ru">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лекции по сварке</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            height: 100%;
+            width: 100%;
+        }
+        
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-attachment: fixed;
+            color: #1a202c;
+            overflow-x: hidden;
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        .app-container {
+            width: 100%;
+            min-height: 100%;
+            overflow-y: auto;
+            padding: 2rem 1rem 0 1rem;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .main-content {
+            flex: 1;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 2.5rem;
+            padding: 2rem 1rem;
+            animation: fadeInDown 0.8s ease-out;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            letter-spacing: -0.5px;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        
+        .content-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .progress-bar {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+        }
+        
+        .progress-header h3 {
+            color: #667eea;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .progress-percentage {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+        
+        .progress-track {
+            width: 100%;
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            transition: width 0.6s ease;
+            width: 0%;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+        }
+        
+        .module {
+            background: white;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .module:nth-child(1) { animation-delay: 0.1s; }
+        .module:nth-child(2) { animation-delay: 0.15s; }
+        .module:nth-child(3) { animation-delay: 0.2s; }
+        .module:nth-child(4) { animation-delay: 0.25s; }
+        .module:nth-child(5) { animation-delay: 0.3s; }
+        
+        .module:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        }
+        
+        .module-header {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            border-left: 4px solid #667eea;
+        }
+        
+        .module-header:hover {
+            background: linear-gradient(135deg, #edf2f7 0%, #e2e8f0 100%);
+        }
+        
+        .module-title-section {
+            flex: 1;
+        }
+        
+        .module-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .module-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        
+        .module-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .complete-btn {
+            background: white;
+            border: 2px solid #667eea;
+            color: #667eea;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+        
+        .complete-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .complete-btn.completed {
+            background: #48bb78;
+            border-color: #48bb78;
+            color: white;
+        }
+        
+        .expand-icon {
+            font-size: 1.5rem;
+            color: #667eea;
+            transition: transform 0.3s ease;
+        }
+        
+        .expand-icon.expanded {
+            transform: rotate(180deg);
+        }
+        
+        .module-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .module-content.expanded {
+            max-height: 10000px;
+        }
+        
+        .module-body {
+            padding: 2rem;
+            line-height: 1.8;
+            color: #4a5568;
+        }
+        
+        .lecture-header {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #667eea;
+        }
+        
+        .lecture-topic {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+        
+        .lecture-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 0.25rem;
+        }
+        
+        .module-body h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #667eea;
+            margin: 2rem 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #e2e8f0;
+        }
+        
+        .module-body h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin: 1.5rem 0 0.75rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .module-body h4::before {
+            content: "▸";
+            color: #667eea;
+            font-size: 1.3rem;
+        }
+        
+        .module-body h5 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #4a5568;
+            margin: 1rem 0 0.5rem 0;
+            font-style: italic;
+        }
+        
+        .module-body p {
+            margin-bottom: 1.2rem;
+            text-align: justify;
+            line-height: 1.8;
+        }
+        
+        .module-body ul {
+            margin: 1.2rem 0;
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .module-body ul li {
+            margin-bottom: 0.9rem;
+            padding-left: 2rem;
+            position: relative;
+            line-height: 1.7;
+        }
+        
+        .module-body ul li::before {
+            content: "●";
+            color: #667eea;
+            font-size: 1.2rem;
+            position: absolute;
+            left: 0.5rem;
+            top: 0;
+        }
+        
+        .module-body ul li.sub-item {
+            padding-left: 3rem;
+            font-size: 0.95rem;
+        }
+        
+        .module-body ul li.sub-item::before {
+            content: "○";
+            font-size: 1rem;
+            left: 1.5rem;
+        }
+        
+        .module-body ol {
+            margin: 1.2rem 0;
+            counter-reset: item;
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .module-body ol li {
+            margin-bottom: 0.9rem;
+            padding-left: 2rem;
+            position: relative;
+            counter-increment: item;
+            line-height: 1.7;
+        }
+        
+        .module-body ol li::before {
+            content: counter(item) ".";
+            color: #667eea;
+            font-weight: 700;
+            position: absolute;
+            left: 0;
+        }
+        
+        .module-body ol li[data-number]::before {
+            content: attr(data-number) ".";
+        }
+        
+        .highlight-box {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+        }
+        
+        .warning-box {
+            background: #fff5f5;
+            border-left: 4px solid #fc8181;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+            line-height: 1.7;
+        }
+        
+        .tip-box {
+            background: #f0fff4;
+            border-left: 4px solid #48bb78;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+            line-height: 1.7;
+        }
+        
+        .question-box {
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe6cc 100%);
+            border: 3px solid #ed8936;
+            padding: 1.5rem 2rem;
+            margin: 2rem 0;
+            border-radius: 16px;
+            line-height: 1.8;
+            box-shadow: 0 6px 20px rgba(237, 137, 54, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .question-box::before {
+            content: "❓";
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 4rem;
+            opacity: 0.15;
+        }
+        
+        .question-box strong {
+            color: #ed8936;
+            font-size: 1.15rem;
+            display: block;
+            margin-bottom: 0.75rem;
+        }
+        
+        .questions-section {
+            background: linear-gradient(135deg, #f7f0ff 0%, #e6d9ff 100%);
+            border: 3px solid #764ba2;
+            padding: 2rem;
+            margin: 2.5rem 0;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(118, 75, 162, 0.2);
+        }
+        
+        .questions-section h3 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white !important;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            margin: 0 0 1.5rem 0 !important;
+            border: none !important;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .questions-section h3::before {
+            content: "🎯 ";
+        }
+        
+        .questions-section ol {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .questions-section ol li {
+            padding: 1rem 0 1rem 2.5rem;
+            border-bottom: 1px dashed #e2e8f0;
+            margin-bottom: 0;
+        }
+        
+        .questions-section ol li:last-child {
+            border-bottom: none;
+        }
+        
+        .questions-section ol li::before {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+        
+        .info-block {
+            background: linear-gradient(135deg, #e6f7ff 0%, #cceeff 100%);
+            border-left: 5px solid #3b82f6;
+            padding: 1.5rem 2rem;
+            margin: 1.5rem 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.15);
+        }
+        
+        .info-block strong {
+            color: #3b82f6;
+            font-size: 1.1rem;
+        }
+        
+        .password-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+        }
+        
+        .password-modal.show {
+            display: flex;
+        }
+        
+        .password-box {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+        }
+        
+        .password-box h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .password-box input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            transition: border-color 0.2s ease;
+        }
+        
+        .password-box input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .password-box button {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        
+        .password-box button:hover {
+            transform: translateY(-2px);
+        }
+        
+        .password-error {
+            color: #fc8181;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            display: none;
+        }
+        
+        .password-error.show {
+            display: block;
+        }
+        
+        .module-body strong {
+            color: #2d3748;
+            font-weight: 700;
+        }
+        
+        .module-body em {
+            color: #667eea;
+            font-style: italic;
+        }
+        
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent 0%, #e2e8f0 50%, transparent 100%);
+            margin: 2rem 0;
+        }
+        
+        .footer {
+            background: rgba(255, 255, 255, 0.95);
+            margin-top: 3rem;
+            padding: 2rem 1rem;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .footer-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .footer-logo {
+            width: 80px;
+            height: auto;
+        }
+        
+        .college-name {
+            font-size: 0.95rem;
+            color: #2d3748;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+        
+        .footer-right {
+            color: #4a5568;
+            font-size: 0.9rem;
+            text-align: right;
+            white-space: nowrap;
+        }
+        
+        .edit-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1.2rem 2rem;
+            border-radius: 60px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.05rem;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.6);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .edit-button:hover {
+            background: linear-gradient(135deg, #5568d3 0%, #663a8b 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.7);
+        }
+        
+        .edit-button:active {
+            transform: translateY(-1px);
+        }
+        
+        .edit-panel {
+            position: fixed;
+            top: 0;
+            right: -500px;
+            width: 500px;
+            height: 100%;
+            background: white;
+            box-shadow: -4px 0 20px rgba(0,0,0,0.3);
+            z-index: 1001;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+        
+        .edit-panel.open {
+            right: 0;
+        }
+        
+        .edit-panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        .edit-panel-header h2 {
+            color: #667eea;
+            font-size: 1.5rem;
+        }
+        
+        .close-panel {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: #667eea;
+            cursor: pointer;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: background 0.2s ease;
+        }
+        
+        .close-panel:hover {
+            background: #f7fafc;
+        }
+        
+        .save-button {
+            position: sticky;
+            top: 0;
+            background: #48bb78;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.1rem;
+            width: 100%;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(72, 187, 120, 0.4);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        
+        .save-button:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(72, 187, 120, 0.6);
+        }
+        
+        .save-button:active {
+            transform: translateY(0);
+        }
+        
+        .save-notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: #48bb78;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            font-weight: 600;
+            z-index: 2000;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .save-notification.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+        
+        .edit-section {
+            margin-bottom: 2rem;
+        }
+        
+        .edit-section h3 {
+            color: #2d3748;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .edit-section label {
+            display: block;
+            color: #4a5568;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .edit-section input,
+        .edit-section textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: border-color 0.2s ease;
+            margin-bottom: 1rem;
+        }
+        
+        .edit-section input:focus,
+        .edit-section textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .edit-section textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            margin: 2rem 0;
+            border-radius: 2px;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .module-controls {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .complete-btn {
+                font-size: 0.85rem;
+                padding: 0.4rem 0.8rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .footer-left {
+                flex-direction: column;
+            }
+            
+            .footer-right {
+                text-align: center;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><button class="edit-button" onclick="showPasswordModal()"> <span>🔒</span> <span>Редактировать</span> </button>
+  <div class="password-modal" id="passwordModal">
+   <div class="password-box">
+    <h2>🔒 Вход</h2>
+    <p style="color: #4a5568; margin-bottom: 1.5rem;">Введите пароль для доступа к редактированию</p><input type="password" id="passwordInput" placeholder="Введите пароль" onkeypress="if(event.key==='Enter') checkPassword()"> <button onclick="checkPassword()">Войти</button>
+    <p class="password-error" id="passwordError">❌ Неверный пароль</p><button onclick="hidePasswordModal()" style="background: #e2e8f0; color: #4a5568; margin-top: 0.5rem;">Отмена</button>
+   </div>
+  </div>
+  <div class="save-notification" id="saveNotification">
+   ✓ Все изменения с��хранены!
+  </div>
+  <div class="edit-panel" id="editPanel">
+   <div class="edit-panel-header">
+    <h2>Редактирование</h2><button class="close-panel" onclick="toggleEditPanel()">×</button>
+   </div><button class="save-button" onclick="saveAllChanges()">💾 Сохранить все изменения</button>
+   <div class="edit-section">
+    <h3>Основные настройки</h3><label for="courseTitle">Название курса:</label> <input type="text" id="courseTitle"> <label for="institutionName">Название уче��ного заведения:</label> <input type="text" id="institutionName">
+   </div>
+   <div class="section-divider"></div>
+   <div class="edit-section">
+    <h3>Разделы курса</h3><label for="module1">Раздел 1: Вводное занятие</label> <textarea id="module1"></textarea> <label for="module2">Раздел 2: Ознакомление с организацией</label> <textarea id="module2"></textarea> <label for="module3_1">Раздел 3.1: Разметка. Рубка металла</label> <textarea id="module3_1"></textarea> <label for="module3_2">Раздел 3.2: Правка и ��ибка металла</label> <textarea id="module3_2"></textarea> <label for="module4">Раздел 4: Освоение пр��ема работы</label> <textarea id="module4"></textarea> <label for="module5_1">Раздел 5.1: Дуговая наплавка</label> <textarea id="module5_1"></textarea> <label for="module5_2">Раздел 5.2: Наплавка валиков</label> <textarea id="module5_2"></textarea> <label for="module5_3">Раздел 5.3: Сварка пластин</label> <textarea id="module5_3"></textarea> <label for="module5_4">Раздел 5.4: Однослойная наплавка</label> <textarea id="module5_4"></textarea> <label for="module6_1">Раздел 6.1: С��арка деталей встык</label> <textarea id="module6_1"></textarea> <label for="module6_2">Раздел 6.2: Сварка деталей внахлест</label> <textarea id="module6_2"></textarea> <label for="module6_3">Раздел 6.3: Сварка деталей втавр</label> <textarea id="module6_3"></textarea> <label for="module6_4">Раздел 6.4: Сварка деталей в угол</label> <textarea id="module6_4"></textarea> <label for="module6_5">Раздел 6.5: Однослойные и многослойные швы</label> <textarea id="module6_5"></textarea> <label for="module6_6">Раздел 6.6: Сварка в вертикальном положении</label> <textarea id="module6_6"></textarea> <label for="module8_1">Раздел 8.1-8.2: Работа на тренажере</label> <textarea id="module8_1"></textarea> <label for="module8_3">Раздел 8.3: Наплавка валиков</label> <textarea id="module8_3"></textarea> <label for="module8_4">Раздел 8.4: Сварка встык</label> <textarea id="module8_4"></textarea> <label for="module8_5">Раздел 8.5: Сварка в тавр</label> <textarea id="module8_5"></textarea>
+   </div>
+  </div>
+  <div class="app-container">
+   <div class="main-content">
+    <div class="header">
+     <h1 id="course-title">Теоретический раздел</h1>
+     <p id="institution-name">ПО УЧЕБНОМУ ПРЕДМЕТУ "ПРОИЗВОДСТВЕННОЕ ОБУЧЕНИЕ"</p>
+    </div>
+    <div class="content-wrapper">
+     <div class="progress-bar">
+      <div class="progress-header">
+       <h3>Прогресс курса</h3><span class="progress-percentage">0%</span>
+      </div>
+      <div class="progress-track">
+       <div class="progress-fill"></div>
+      </div>
+     </div>
+     <div id="modules-container"></div>
+    </div>
+   </div>
+   <footer class="footer">
+    <div class="footer-content">
+     <div class="footer-left"><img src="https://i.imgur.com/uvrlE28.png" alt="Логотип колледжа" class="footer-logo" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.display='none';">
+      <div class="college-name" id="college-name">
+       Гродненский государственный колледж строительных технологий
+      </div>
+     </div>
+     <div class="footer-right">
+      © ЭУМК <span id="copyright-year">2026</span>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+        const defaultConfig = {
+            course_title: "Теоретический раздел",
+            institution_name: "ПО УЧЕБНОМУ ПРЕДМЕТУ \"ПРОИЗВОДСТВЕННОЕ ОБУЧЕНИЕ\"",
+            college_name: "Гродненский государственный колледж строительных технологий",
+            copyright_year: "2026",
+            primary_color: "#667eea",
+            secondary_color: "#764ba2",
+            accent_color: "#48bb78",
+            background_color: "#ffffff",
+            text_color: "#2d3748",
+            module_1_content: "",
+            module_2_content: "",
+            module_3_1_content: "",
+            module_3_2_content: "",
+            module_4_content: "",
+            module_5_1_content: "",
+            module_5_2_content: "",
+            module_5_3_content: "",
+            module_5_4_content: "",
+            module_6_1_content: "",
+            module_6_2_content: "",
+            module_6_3_content: "",
+            module_6_4_content: "",
+            module_6_5_content: "",
+            module_6_6_content: "",
+            module_8_1_content: "",
+            module_8_3_content: "",
+            module_8_4_content: "",
+            module_8_5_content: ""
+        };
+
+        const lectureData = [
+            {
+                number: "1",
+                title: "Вводное занятие. Охрана труда и пожарная безопасность",
+                contentKey: "module_1_content"
+            },
+            {
+                number: "2",
+                title: "Ознакомление с организацией",
+                contentKey: "module_2_content"
+            },
+            {
+                number: "3.1",
+                title: "��азметка. Рубка металла",
+                contentKey: "module_3_1_content"
+            },
+            {
+                number: "3.2",
+                title: "Правка и гибка металла",
+                contentKey: "module_3_2_content"
+            },
+            {
+                number: "4",
+                title: "Освоение приема работы с электросварочным оборудованием",
+                contentKey: "module_4_content"
+            },
+            {
+                number: "5.1",
+                title: "Дуговая наплавка валиков и сварка пластин в нижнем положении шва",
+                contentKey: "module_5_1_content"
+            },
+            {
+                number: "5.2",
+                title: "Наплавка валиков электродами с разными типами покрытий",
+                contentKey: "module_5_2_content"
+            },
+            {
+                number: "5.3",
+                title: "Сварка пластин одинаковой и разной толщины в нижнем положении сварного шва встык без скоса и со скосом кромок односторонним и двусторонним швами",
+                contentKey: "module_5_3_content"
+            },
+            {
+                number: "5.4",
+                title: "Однослойная наплавка горизонтальных валиков на вертикальную плоскость",
+                contentKey: "module_5_4_content"
+            },
+            {
+                number: "6.1",
+                title: "Сварка деталей из углеродистой стали встык",
+                contentKey: "module_6_1_content"
+            },
+            {
+                number: "6.2",
+                title: "Сварка деталей из углеродистой стали внахлест",
+                contentKey: "module_6_2_content"
+            },
+            {
+                number: "6.3",
+                title: "Сварка деталей из углеродистой стали втавр",
+                contentKey: "module_6_3_content"
+            },
+            {
+                number: "6.4",
+                title: "Сварка деталей из углеродистой стали в угол односторонним швом без разделки кромок в нижнем положении шва",
+                contentKey: "module_6_4_content"
+            },
+            {
+                number: "6.5",
+                title: "Сварка деталей из углеродистой стали однослойными и многослойными швами в нижнем положении сварного шва",
+                contentKey: "module_6_5_content"
+            },
+            {
+                number: "6.6",
+                title: "Сварка деталей из углеродистой стали однослойными и многослойными швами в вертикальном положении сварного шва",
+                contentKey: "module_6_6_content"
+            },
+            {
+                number: "8.1-8.2",
+                title: "Работа на сварочном тренажере «Soldamatic»",
+                contentKey: "module_8_1_content"
+            },
+            {
+                number: "8.3",
+                title: "Наплавка валиков на стальные пластины в нижнем положении шва на оборудовании полуавтоматической сварки в среде защитных газов",
+                contentKey: "module_8_3_content"
+            },
+            {
+                number: "8.4",
+                title: "Сварка деталей из углеродистой стали встык в нижнем пространственном положении шва на оборудовании полуавтоматической сварки в среде защитных газов",
+                contentKey: "module_8_4_content"
+            },
+            {
+                number: "8.5",
+                title: "Сварка деталей из углеродистой стали в тавр в нижнем пространственном положении шва на оборудовании полуавтоматической сварки в среде защитных газов",
+                contentKey: "module_8_5_content"
+            }
+        ];
+
+        let completedModules = new Set();
+
+        function loadProgress() {
+            const saved = localStorage.getItem('weldingCourseProgress');
+            if (saved) {
+                try {
+                    const progressArray = JSON.parse(saved);
+                    completedModules = new Set(progressArray);
+                } catch (e) {
+                    console.error('Ошибка загрузки прогресса:', e);
+                }
+            }
+        }
+
+        function saveProgress() {
+            try {
+                const progressArray = Array.from(completedModules);
+                localStorage.setItem('weldingCourseProgress', JSON.stringify(progressArray));
+            } catch (e) {
+                console.error('Ошибка сохранения прогресса:', e);
+            }
+        }
+
+        function formatContent(text) {
+            if (!text) return 'Сод��ржание лекции будет добавлено позже.';
+            
+            let formatted = text.trim();
+            
+            // Заменяем темы с красным оформлением
+            formatted = formatted.replace(/Тема учебной программы:\s*([^\n]+)/gi, '<div class="lecture-header"><div class="lecture-topic"><strong style="color: #dc2626; display: block; margin-bottom: 0.5rem;">Тема учебной программы:</strong>$1</div></div>');
+            formatted = formatted.replace(/Тема учебного занятия:\s*([^\n]+)/gi, '<div class="lecture-header"><div class="lecture-title"><strong style="color: #dc2626; display: block; margin-bottom: 0.5rem;">Тема учебного занятия:</strong>$1</div></div>');
+            
+            // Заголовки с маркерами ###, ##, #
+            formatted = formatted.replace(/^###\s+(.+)$/gm, '<h3>$1</h3>');
+            formatted = formatted.replace(/^##\s+(.+)$/gm, '<h3>$1</h3>');
+            formatted = formatted.replace(/^#\s+(.+)$/gm, '<h3>$1</h3>');
+            
+            // Заголовки с двоеточием на отдельной строке
+            formatted = formatted.replace(/^([А-ЯЁA-Z][^\n:]+:)\s*$/gm, '<h4>$1</h4>');
+            
+            // Специальные блоки ПЕРЕД обработкой списков
+            formatted = formatted.replace(/❗\s*([^\n]+)/g, '<div class="warning-box">⚠️ <strong>Внимание:</strong> $1</div>');
+            formatted = formatted.replace(/💡\s*([^\n]+)/g, '<div class="tip-box">💡 <strong>Совет:</strong> $1</div>');
+            formatted = formatted.replace(/❓\s*([^\n]+)/g, '<div class="question-box">❓ <strong>Вопрос:</strong> $1</div>');
+            formatted = formatted.replace(/Совет мастера:\s*\n\s*[""""]([^""""\n]+)[""""]/g, '<div class="tip-box">👨‍🏫 <strong>Совет мастера:</strong><br><em>"$1"</em></div>');
+            formatted = formatted.replace(/Техника безопасности\s*\n((?:(?!^[А-ЯЁ#]).+\n?)+)/gm, '<div class="warning-box"><strong>⚠️ Техника безопасности</strong><br>$1</div>');
+            
+            // Нумерованные списки с сохранением номеров
+            formatted = formatted.replace(/^(\d+)\.\s+(.+)$/gm, '||LISTITEM_NUM||$1||$2||ENDITEM||');
+            
+            // Маркированные списки
+            formatted = formatted.replace(/^[•●\-]\s+(.+)$/gm, '||LISTITEM_BULLET||$1||ENDITEM||');
+            formatted = formatted.replace(/^\s{2,}[•●\-]\s+(.+)$/gm, '||LISTITEM_SUB||$1||ENDITEM||');
+            
+            // Жирный и курсив
+            formatted = formatted.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+            formatted = formatted.replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+            
+            // Обработка секции вопросов
+            formatted = formatted.replace(/\|\|QUESTIONS_SECTION_START\|\|/g, function() {
+                return '<div class="questions-section"><h3>Вопросы для самопроверки</h3>';
+            });
+            
+            // Обработка в параграфы
+            let lines = formatted.split('\n');
+            let result = [];
+            let currentParagraph = '';
+            let inList = false;
+            let listType = '';
+            let listItems = [];
+            let inQuestionsSection = false;
+            
+            for (let line of lines) {
+                line = line.trim();
+                
+                // Проверяем начало секции вопросов
+                if (line.includes('<div class="questions-section">')) {
+                    inQuestionsSection = true;
+                    if (currentParagraph) {
+                        result.push('<p>' + currentParagraph + '</p>');
+                        currentParagraph = '';
+                    }
+                    if (inList) {
+                        result.push(`<${listType}>` + listItems.join('') + `</${listType}>`);
+                        listItems = [];
+                        inList = false;
+                        listType = '';
+                    }
+                    result.push(line);
+                    continue;
+                }
+                
+                // Проверяем, является ли строка элементом списка
+                if (line.startsWith('||LISTITEM_')) {
+                    // Закрываем те��ущий параграф
+                    if (currentParagraph) {
+                        result.push('<p>' + currentParagraph + '</p>');
+                        currentParagraph = '';
+                    }
+                    
+                    // Извлекаем данные элемента списка
+                    if (line.includes('||LISTITEM_NUM||')) {
+                        let match = line.match(/\|\|LISTITEM_NUM\|\|(\d+)\|\|(.+)\|\|ENDITEM\|\|/);
+                        if (match) {
+                            if (inList && listType !== 'ol') {
+                                result.push('<ul>' + listItems.join('') + '</ul>');
+                                listItems = [];
+                            }
+                            listType = 'ol';
+                            inList = true;
+                            listItems.push(`<li data-number="${match[1]}">${match[2]}</li>`);
+                        }
+                    } else if (line.includes('||LISTITEM_BULLET||')) {
+                        let match = line.match(/\|\|LISTITEM_BULLET\|\|(.+)\|\|ENDITEM\|\|/);
+                        if (match) {
+                            if (inList && listType !== 'ul') {
+                                result.push('<ol>' + listItems.join('') + '</ol>');
+                                listItems = [];
+                            }
+                            listType = 'ul';
+                            inList = true;
+                            listItems.push(`<li>${match[1]}</li>`);
+                        }
+                    } else if (line.includes('||LISTITEM_SUB||')) {
+                        let match = line.match(/\|\|LISTITEM_SUB\|\|(.+)\|\|ENDITEM\|\|/);
+                        if (match) {
+                            if (!inList) {
+                                listType = 'ul';
+                                inList = true;
+                            }
+                            listItems.push(`<li class="sub-item">${match[1]}</li>`);
+                        }
+                    }
+                }
+                // Заголовки и блоки
+                else if (line.match(/^<h[0-9]/) || line.match(/^<div class="/) || line.match(/^<\/div>/)) {
+                    if (inList) {
+                        result.push(`<${listType}>` + listItems.join('') + `</${listType}>`);
+                        listItems = [];
+                        inList = false;
+                        listType = '';
+                    }
+                    if (currentParagraph) {
+                        result.push('<p>' + currentParagraph + '</p>');
+                        currentParagraph = '';
+                    }
+                    result.push(line);
+                }
+                // Пустая строка
+                else if (line === '') {
+                    if (inList) {
+                        result.push(`<${listType}>` + listItems.join('') + `</${listType}>`);
+                        listItems = [];
+                        inList = false;
+                        listType = '';
+                    }
+                    if (currentParagraph) {
+                        result.push('<p>' + currentParagraph + '</p>');
+                        currentParagraph = '';
+                    }
+                }
+                // Обычный текст
+                else {
+                    if (inList) {
+                        result.push(`<${listType}>` + listItems.join('') + `</${listType}>`);
+                        listItems = [];
+                        inList = false;
+                        listType = '';
+                    }
+                    if (currentParagraph) currentParagraph += ' ';
+                    currentParagraph += line;
+                }
+            }
+            
+            // Закрываем оставшиеся элементы
+            if (inList) {
+                result.push(`<${listType}>` + listItems.join('') + `</${listType}>`);
+            }
+            if (currentParagraph) {
+                result.push('<p>' + currentParagraph + '</p>');
+            }
+            
+            return result.join('\n');
+        }
+        
+        function createModules() {
+            const container = document.getElementById('modules-container');
+            container.innerHTML = '';
+            
+            const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+            
+            lectureData.forEach((lecture, index) => {
+                const moduleDiv = document.createElement('div');
+                moduleDiv.className = 'module';
+                
+                const isCompleted = completedModules.has(index);
+                
+                const rawContent = config[lecture.contentKey] || defaultConfig[lecture.contentKey] || '';
+                const formattedContent = formatContent(rawContent);
+                
+                moduleDiv.innerHTML = `
+                    <div class="module-header" onclick="toggleModule(${index})">
+                        <div class="module-title-section">
+                            <span class="module-number">Раздел ${lecture.number}</span>
+                            <div class="module-title">${lecture.title}</div>
+                        </div>
+                        <div class="module-controls">
+                            <button class="complete-btn ${isCompleted ? 'completed' : ''}" 
+                                    onclick="event.stopPropagation(); toggleComplete(${index})">
+                                ${isCompleted ? '✓ Пройдено' : 'Пройдено'}
+                            </button>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="module-content" id="content-${index}">
+                        <div class="module-body">
+                            ${formattedContent}
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(moduleDiv);
+            });
+        }
+
+        function toggleModule(index) {
+            const content = document.getElementById(`content-${index}`);
+            const icon = content.previousElementSibling.querySelector('.expand-icon');
+            
+            content.classList.toggle('expanded');
+            icon.classList.toggle('expanded');
+        }
+
+        function toggleComplete(index) {
+            if (completedModules.has(index)) {
+                completedModules.delete(index);
+            } else {
+                completedModules.add(index);
+            }
+            
+            saveProgress();
+            updateProgress();
+            createModules();
+        }
+
+        function updateProgress() {
+            const percentage = Math.round((completedModules.size / lectureData.length) * 100);
+            document.querySelector('.progress-percentage').textContent = percentage + '%';
+            document.querySelector('.progress-fill').style.width = percentage + '%';
+        }
+
+        async function onConfigChange(config) {
+            const courseTitle = config.course_title || defaultConfig.course_title;
+            const institutionName = config.institution_name || defaultConfig.institution_name;
+            const collegeName = config.college_name || defaultConfig.college_name;
+            const copyrightYear = config.copyright_year || defaultConfig.copyright_year;
+            const primaryColor = config.primary_color || defaultConfig.primary_color;
+            const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+            const accentColor = config.accent_color || defaultConfig.accent_color;
+            
+            document.getElementById('course-title').textContent = courseTitle;
+            document.getElementById('institution-name').textContent = institutionName;
+            document.getElementById('college-name').textContent = collegeName;
+            document.getElementById('copyright-year').textContent = copyrightYear;
+            
+            document.body.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`;
+            
+            const styleElements = document.querySelectorAll('.module-number, .progress-header h3, .progress-percentage, .expand-icon');
+            styleElements.forEach(el => el.style.color = primaryColor);
+            
+            document.querySelector('.progress-fill').style.background = 
+                `linear-gradient(90deg, ${primaryColor} 0%, ${secondaryColor} 100%)`;
+            
+            const moduleHeaders = document.querySelectorAll('.module-header');
+            moduleHeaders.forEach(header => {
+                header.style.borderLeftColor = primaryColor;
+            });
+            
+            createModules();
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig: defaultConfig,
+                onConfigChange: onConfigChange,
+                mapToCapabilities: (config) => ({
+                    recolorables: [
+                        {
+                            get: () => config.primary_color || defaultConfig.primary_color,
+                            set: (value) => {
+                                config.primary_color = value;
+                                window.elementSdk.setConfig({ primary_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.secondary_color || defaultConfig.secondary_color,
+                            set: (value) => {
+                                config.secondary_color = value;
+                                window.elementSdk.setConfig({ secondary_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.accent_color || defaultConfig.accent_color,
+                            set: (value) => {
+                                config.accent_color = value;
+                                window.elementSdk.setConfig({ accent_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.background_color || defaultConfig.background_color,
+                            set: (value) => {
+                                config.background_color = value;
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.text_color || defaultConfig.text_color,
+                            set: (value) => {
+                                config.text_color = value;
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        }
+                    ],
+                    borderables: [],
+                    fontEditable: undefined,
+                    fontSizeable: undefined
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["course_title", config.course_title || defaultConfig.course_title],
+                    ["institution_name", config.institution_name || defaultConfig.institution_name],
+                    ["college_name", config.college_name || defaultConfig.college_name],
+                    ["copyright_year", config.copyright_year || defaultConfig.copyright_year],
+                    ["module_1_content", config.module_1_content || defaultConfig.module_1_content],
+                    ["module_2_content", config.module_2_content || defaultConfig.module_2_content],
+                    ["module_3_1_content", config.module_3_1_content || defaultConfig.module_3_1_content],
+                    ["module_3_2_content", config.module_3_2_content || defaultConfig.module_3_2_content],
+                    ["module_4_content", config.module_4_content || defaultConfig.module_4_content],
+                    ["module_5_1_content", config.module_5_1_content || defaultConfig.module_5_1_content],
+                    ["module_5_2_content", config.module_5_2_content || defaultConfig.module_5_2_content],
+                    ["module_5_3_content", config.module_5_3_content || defaultConfig.module_5_3_content],
+                    ["module_5_4_content", config.module_5_4_content || defaultConfig.module_5_4_content],
+                    ["module_6_1_content", config.module_6_1_content || defaultConfig.module_6_1_content],
+                    ["module_6_2_content", config.module_6_2_content || defaultConfig.module_6_2_content],
+                    ["module_6_3_content", config.module_6_3_content || defaultConfig.module_6_3_content],
+                    ["module_6_4_content", config.module_6_4_content || defaultConfig.module_6_4_content],
+                    ["module_6_5_content", config.module_6_5_content || defaultConfig.module_6_5_content],
+                    ["module_6_6_content", config.module_6_6_content || defaultConfig.module_6_6_content],
+                    ["module_8_1_content", config.module_8_1_content || defaultConfig.module_8_1_content],
+                    ["module_8_3_content", config.module_8_3_content || defaultConfig.module_8_3_content],
+                    ["module_8_4_content", config.module_8_4_content || defaultConfig.module_8_4_content],
+                    ["module_8_5_content", config.module_8_5_content || defaultConfig.module_8_5_content]
+                ])
+            });
+        }
+
+        function toggleEditPanel() {
+            const panel = document.getElementById('editPanel');
+            panel.classList.toggle('open');
+        }
+        
+        function showPasswordModal() {
+            document.getElementById('passwordModal').classList.add('show');
+            document.getElementById('passwordInput').value = '';
+            document.getElementById('passwordError').classList.remove('show');
+            setTimeout(() => document.getElementById('passwordInput').focus(), 100);
+        }
+        
+        function hidePasswordModal() {
+            document.getElementById('passwordModal').classList.remove('show');
+        }
+        
+        function checkPassword() {
+            const password = document.getElementById('passwordInput').value;
+            if (password === 'svarka') {
+                hidePasswordModal();
+                toggleEditPanel();
+            } else {
+                document.getElementById('passwordError').classList.add('show');
+                document.getElementById('passwordInput').value = '';
+                document.getElementById('passwordInput').focus();
+            }
+        }
+        
+        function saveAllChanges() {
+            const updates = {
+                course_title: document.getElementById('courseTitle').value,
+                institution_name: document.getElementById('institutionName').value,
+                module_1_content: document.getElementById('module1').value,
+                module_2_content: document.getElementById('module2').value,
+                module_3_1_content: document.getElementById('module3_1').value,
+                module_3_2_content: document.getElementById('module3_2').value,
+                module_4_content: document.getElementById('module4').value,
+                module_5_1_content: document.getElementById('module5_1').value,
+                module_5_2_content: document.getElementById('module5_2').value,
+                module_5_3_content: document.getElementById('module5_3').value,
+                module_5_4_content: document.getElementById('module5_4').value,
+                module_6_1_content: document.getElementById('module6_1').value,
+                module_6_2_content: document.getElementById('module6_2').value,
+                module_6_3_content: document.getElementById('module6_3').value,
+                module_6_4_content: document.getElementById('module6_4').value,
+                module_6_5_content: document.getElementById('module6_5').value,
+                module_6_6_content: document.getElementById('module6_6').value,
+                module_8_1_content: document.getElementById('module8_1').value,
+                module_8_3_content: document.getElementById('module8_3').value,
+                module_8_4_content: document.getElementById('module8_4').value,
+                module_8_5_content: document.getElementById('module8_5').value
+            };
+            
+            // Сохраняем в localStorage
+            try {
+                localStorage.setItem('weldingCourseContent', JSON.stringify(updates));
+                console.log('Контент успешно сохранен в localStorage');
+            } catch (e) {
+                console.error('Ошибка сохранения:', e);
+            }
+            
+            // Также обновляем defaultConfig
+            Object.assign(defaultConfig, updates);
+            
+            if (window.elementSdk) {
+                window.elementSdk.setConfig(updates);
+            } else {
+                createModules();
+            }
+            
+            const notification = document.getElementById('saveNotification');
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        function updateConfig(key, value) {
+            if (window.elementSdk) {
+                const update = {};
+                update[key] = value;
+                window.elementSdk.setConfig(update);
+            } else {
+                defaultConfig[key] = value;
+                createModules();
+            }
+        }
+        
+        function loadEditPanelValues() {
+            const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+            
+            // Пробуем загрузить из localStorage
+            let savedContent = null;
+            try {
+                const saved = localStorage.getItem('weldingCourseContent');
+                if (saved) {
+                    savedContent = JSON.parse(saved);
+                }
+            } catch (e) {
+                console.error('Ошибка загрузки:', e);
+            }
+            
+            // Используем сохраненные значения, если они есть
+            const getContent = (key) => {
+                if (savedContent && savedContent[key]) {
+                    return savedContent[key];
+                }
+                return config[key] || defaultConfig[key] || '';
+            };
+            
+            document.getElementById('courseTitle').value = getContent('course_title');
+            document.getElementById('institutionName').value = getContent('institution_name');
+            document.getElementById('module1').value = getContent('module_1_content');
+            document.getElementById('module2').value = getContent('module_2_content');
+            document.getElementById('module3_1').value = getContent('module_3_1_content');
+            document.getElementById('module3_2').value = getContent('module_3_2_content');
+            document.getElementById('module4').value = getContent('module_4_content');
+            document.getElementById('module5_1').value = getContent('module_5_1_content');
+            document.getElementById('module5_2').value = getContent('module_5_2_content');
+            document.getElementById('module5_3').value = getContent('module_5_3_content');
+            document.getElementById('module5_4').value = getContent('module_5_4_content');
+            document.getElementById('module6_1').value = getContent('module_6_1_content');
+            document.getElementById('module6_2').value = getContent('module_6_2_content');
+            document.getElementById('module6_3').value = getContent('module_6_3_content');
+            document.getElementById('module6_4').value = getContent('module_6_4_content');
+            document.getElementById('module6_5').value = getContent('module_6_5_content');
+            document.getElementById('module6_6').value = getContent('module_6_6_content');
+            document.getElementById('module8_1').value = getContent('module_8_1_content');
+            document.getElementById('module8_3').value = getContent('module_8_3_content');
+            document.getElementById('module8_4').value = getContent('module_8_4_content');
+            document.getElementById('module8_5').value = getContent('module_8_5_content');
+            
+            // Если есть сохраненный контент, обновляем defaultConfig
+            if (savedContent) {
+                Object.assign(defaultConfig, savedContent);
+            }
+        }
+
+        loadProgress();
+        createModules();
+        updateProgress();
+        loadEditPanelValues();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c6a41f25001ae1c',t:'MTc2OTg3MzUwMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
